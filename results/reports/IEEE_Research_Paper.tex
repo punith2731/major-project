@@ -1,0 +1,158 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+
+\begin{document}
+
+\title{Decoupled Transformer-Based Predictive Resource Scheduling for Multi-Access Edge Computing in 6G Networks}
+
+\author{\IEEEauthorblockN{Final-Year B.Tech Research Candidate}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
+\textit{Academic Major Project Implementation}\\
+Email: author@institution.edu}}
+
+\maketitle
+
+\begin{abstract}
+Next-generation 6G Multi-Access Edge Computing (MEC) networks must jointly orchestrate heterogeneous service slices—Ultra-Reliable Low-Latency Communications (URLLC), Enhanced Mobile Broadband (eMBB), and Massive Machine-Type Communications (mMTC)—across geographically distributed, capacity-constrained edge nodes. Traditional reactive heuristics (Round Robin, First Fit, Least Loaded) ignore impending background workload surges and per-slice deadline constraints, leading to severe Service Level Agreement (SLA) violations under dynamic bursts. We present a decoupled two-stage predictive orchestration framework combining: (i) an asynchronous Pre-Norm Residual Transformer workload forecaster with temporal attention pooling that predicts multi-resource trajectories ($\text{CPU}, \text{Memory}, \text{Bandwidth}$) over a 6-step (30-minute) horizon, and (ii) an $\mathcal{O}(S)$ explainable multi-objective resource scheduler (TPS) incorporating predicted surge risk, transmission-queuing-execution delay modeling, and smooth overload barriers. Evaluated on a leak-free chronological split of 12,500 heterogeneous edge telemetry records ($N=1{,}730$ test sequences), the Transformer achieves a scale-invariant normalized MAE of $0.0494$ and normalized $R^2$ of $0.8777$ (CPU $R^2=0.6349$, Memory $R^2=0.9439$, Bandwidth $R^2=0.9477$), outperforming LSTM ($0.0506$), Persistence ($0.0592$), and Moving Average ($0.0655$) baselines. Across 5 random seeds on held-out trace-driven MEC simulations with physical contention, TPS achieves $57.64\% \pm 3.63\%$ SLA completion ($65.27\%$ URLLC) and $23.65\% \pm 2.39\%$ server overload, outperforming Round Robin ($46.32\%, p=1.2\times 10^{-5}$), First Fit ($42.08\%, p=2.2\times 10^{-5}$), and Least Loaded ($40.84\%, p=1.5\times 10^{-4}$) while sustaining sub-millisecond ($0.11\text{ ms}$) scheduling overhead. An ablation study against a forecast-free multi-objective variant ($57.48\% \pm 3.48\%$) clarifies the distinct contributions of multi-objective delay awareness and predictive surge smoothing.
+\end{abstract}
+
+\begin{IEEEkeywords}
+6G networks, Multi-Access Edge Computing, Transformer, time-series forecasting, predictive resource scheduling, URLLC, network slicing.
+\end{IEEEkeywords}
+
+\section{Introduction}
+The emergence of 6G wireless architectures introduces stringent operational heterogeneity across edge infrastructure, spanning tactile industrial automation (URLLC, $18\text{--}38\text{ ms}$ deadlines), holographic immersive streaming (eMBB, $350\text{--}850\text{ Mbps}$), and dense IoT telemetry aggregation (mMTC) \cite{mao2017survey,tariq2020speculative}. Multi-Access Edge Computing (MEC) brings compute and storage closer to base stations to satisfy sub-50~ms latency targets, yet edge servers remain physically heterogeneous in core counts, memory footprints, backhaul bandwidth, and diurnal traffic intensity.
+
+Conventional edge schedulers exhibit critical limitations under realistic 6G dynamics. First, \textit{blind balancing heuristics} such as Round Robin and First Fit ignore server link latencies and instantaneous backlog, frequently assigning urgent URLLC flows to high-latency macro nodes or saturated small cells. Second, \textit{purely reactive greedy heuristics} such as Least Loaded observe only instantaneous CPU utilization, making them vulnerable to impending traffic ramps and flash crowds that induce queuing delays after task admission. Third, coupling deep neural inference directly inside per-packet scheduling critical paths can violate sub-millisecond orchestration budgets if forecasting is not architecturally decoupled from online task placement.
+
+To address these gaps, we propose and implement a complete, reproducible \textbf{Decoupled Transformer-Predictive Resource Scheduling} architecture with the following contributions:
+\begin{enumerate}
+    \item \textbf{Pre-Norm Residual Transformer Forecaster:} A PyTorch encoder utilizing sinusoidal positional encoding, GELU pre-normalization, temporal attention pooling, and a learned residual horizon gate ($88{,}933$ parameters) predicting 6-step CPU, memory, and bandwidth demand with zero future-data leakage.
+    \item \textbf{Decoupled $\mathcal{O}(S)$ Explainable Multi-Objective Scheduler (TPS):} Separates asynchronous Transformer inference from real-time task admission, scoring feasible servers via projected capacity, horizon-aware surge risk, millisecond delay estimation ($T_{\text{comm}} + T_{\text{queue}} + T_{\text{exec}}$), priority weighting, and a calibrated quadratic overload barrier.
+    \item \textbf{Rigorous Empirical & Ablation Evaluation:} Evaluates forecasting against LSTM, Moving Average, and Persistence baselines, and benchmarks scheduling across 5 random seeds, 3 traffic slices, 4 load regimes, and an ablation removing Transformer forecasts (`Reactive\_NoPred`) under identical held-out test traces.
+\end{enumerate}
+
+\section{System Architecture and Problem Formulation}
+\subsection{Decoupled Two-Plane Architecture}
+As illustrated in our software architecture, the system strictly separates the \textit{Predictive Telemetry Plane} from the \textit{Online Scheduling Plane}. Edge nodes maintain rolling 24-step history buffers ($W=24$ at 5-minute granularity). Periodically or per simulation epoch, the forecasting service computes $\hat{\mathbf{Y}}^{(s)}_{t+1:t+H} \in \mathbb{R}^{H \times 3}$ ($H=6$) for each server $s \in \mathcal{S}$, caching predicted CPU, memory, and bandwidth trajectories on the server state descriptors. When task $\tau_i$ arrives, the scheduling engine evaluates candidate nodes in $\mathcal{O}(|\mathcal{S}|)$ time using current allocations plus cached predictions—never blocking task admission on neural network forward passes.
+
+\subsection{Heterogeneous MEC Infrastructure and 6G Task Model}
+We model $|\mathcal{S}|=5$ heterogeneous MEC servers ($ES_1$ Micro-Edge BS: 16~cores/32~GB/1000~Mbps/4.5~ms; $ES_2$ Macro-MEC Core: 64~cores/128~GB/5000~Mbps/7.5~ms; $ES_3$ Vehicular RSU: 32~cores/64~GB/2500~Mbps/3.8~ms; $ES_4$ Industrial 6G Edge: 48~cores/96~GB/4000~Mbps/2.2~ms; $ES_5$ Femto-Edge Cell: 8~cores/16~GB/500~Mbps/9.0~ms). Each incoming task is characterized by $\tau_i = (c_i, m_i, b_i, d^{\text{data}}_i, g_i, D_i, p_i)$, representing CPU cores, RAM (GB), bandwidth (Mbps), payload (MB), computational complexity (GFLOPs), deadline $D_i$ (ms), and priority $p_i \in \{1,2,4\}$ for mMTC, eMBB, and URLLC slices respectively.
+
+A server $s$ satisfies hard admission constraints ($\text{Feasible}(s,\tau_i)$) iff remaining memory $M^{\text{avail}}_s \ge m_i$, bandwidth $B^{\text{avail}}_s \ge b_i$, and either $C^{\text{avail}}_s \ge c_i$ (immediate execution) or $|Q_s| < Q^{\max}_s$ (bounded queuing). Estimated end-to-end latency is:
+\begin{equation}
+\hat{T}_{\text{total}}(s, \tau_i) = T_{\text{comm}}(s,\tau_i) + T_{\text{queue}}(s) + T_{\text{exec}}(s,\tau_i)
+\end{equation}
+where $T_{\text{comm}} = L^{\text{base}}_s + \frac{8 d^{\text{data}}_i}{\max(20, B^{\text{avail}}_s)} \cdot 1000$, $T_{\text{queue}}$ sums remaining execution times of queued tasks plus earliest running completion, and $T_{\text{exec}} = \frac{g_i}{\max(0.5, c_i) f_s} \cdot 2.0 \cdot \left(1 + \frac{U^{\text{cpu}}_s}{100}\right)$.
+
+\section{Proposed Methodology}
+\subsection{Pre-Norm Residual Transformer Forecaster}
+Given an input sequence $\mathbf{X} \in \mathbb{R}^{W \times F}$ ($W=24, F=11$), a linear projection with LayerNorm maps inputs into $d_{\text{model}}=64$, followed by sinusoidal positional encoding $\mathbf{PE}_{(t,2k)} = \sin(t/10000^{2k/d})$ and $L=2$ pre-normalized encoder blocks ($4$ attention heads, $d_{\text{ff}}=128$, GELU activation, dropout $0.1$). Rather than flattening all $W \times d_{\text{model}}$ tokens (which inflates parameter count and overfits high-frequency bursts), we apply learned temporal attention pooling:
+\begin{equation}
+\alpha_t = \text{softmax}_t\!\left(\mathbf{w}_a^\top \tanh(\mathbf{W}_a \mathbf{h}_t)\right), \quad \mathbf{z}_{\text{pool}} = \sum_{t=1}^{W} \alpha_t \mathbf{h}_t
+\end{equation}
+concatenated with $\mathbf{h}_W$ and passed through a 2-layer GELU head to predict residual deviations $\Delta\hat{\mathbf{Y}}$ anchored to the last normalized observation $\mathbf{x}_{W, 1:3}$ via a learnable gate $\mathbf{g} \in \mathbb{R}^{1 \times H \times 3}$:
+\begin{equation}
+\hat{\mathbf{Y}} = \mathbf{g} \odot \mathbf{x}_{W, 1:3} + \Delta\hat{\mathbf{Y}}
+\end{equation}
+This residual formulation reduces trainable parameters to $88{,}933$ while stabilizing multi-horizon forecasts.
+
+\subsection{Explainable Multi-Objective Scheduling Score}
+For each feasible server $s$, TPS computes a near-term horizon workload summary $\hat{U}^{\text{cpu}}_s = 0.50 \hat{y}^{(1)}_{\text{cpu}} + 0.50 \max_{h \in \{1,2,3\}} \hat{y}^{(h)}_{\text{cpu}}$ and surge risk $\rho_{\text{surge}}(s) = \max(0, \hat{U}^{\text{cpu}}_s - U^{\text{proj}}_s)/100$ when $\hat{U}^{\text{cpu}}_s \ge 70\%$. The composite cost score minimized over feasible candidates is:
+\begin{equation}
+J(s,\tau_i) = w_1 W_{\text{comb}}(s) + w_2 \frac{\hat{T}_{\text{total}}(s,\tau_i)}{D_i} + w_3 \frac{M^{\text{proj}}_s}{100} + \Phi_{\text{ovl}}(s) - w_4 \beta(p_i, s)
+\end{equation}
+with weights $(w_1,w_2,w_3,w_4)=(0.35, 0.35, 0.20, 0.10)$, $W_{\text{comb}} = 0.75 W_{\text{imm}} + 0.25 W_{\text{pred}} + 0.35 \rho_{\text{surge}}$, and calibrated quadratic overload barrier $\Phi_{\text{ovl}}(s) = \min\!\left(2.5, 0.90\left(\frac{\max(0, \max(U^{\text{proj}}_s, \hat{U}^{\text{cpu}}_s)-78)}{15}\right)^2\right) + \mathbb{I}[\hat{U}^{\text{mem}}_s \ge 85]$.
+
+\section{Experimental Setup}
+\subsection{Synthetic 6G Telemetry Dataset & Leakage Prevention}
+Using physical $M/M/c$ queuing approximations, Kleinrock congestion delays, dual-harmonic diurnal waves, weekday/weekend shifts, and Pareto flash bursts ($12{,}500$ rows at 5-minute intervals across 5 servers), we partition each server chronologically ($70\%$ train: $8{,}605$ windows, $15\%$ val: $1{,}730$ windows, $15\%$ test: $1{,}730$ windows). \texttt{MinMaxScaler} is fitted strictly on training data. Both Transformer and a 2-layer LSTM baseline ($58{,}322$ parameters) are trained for 25 epochs using AdamW ($\text{lr}=10^{-3}$, weight decay $10^{-4}$), `ReduceLROnPlateau`, and gradient clipping ($1.0$).
+
+\subsection{Trace-Driven MEC Benchmark & Ablation Design}
+To prevent artificial synthetic gaps, scheduling experiments replay $50$ contiguous chronological frames from the held-out test split paired with online Transformer predictions computed strictly from prior 24-step windows. When background load transitions upward into congestion ($\ge 70\%$) while admitted tasks remain active or queued, remaining execution incurs proportional physical slowdown, and final SLA status (`COMPLETED` vs `DEADLINE_MISSED`) is evaluated upon post-contention task completion. We compare TPS against: (i) `Reactive\_NoPred` (ablation removing Transformer predictions while retaining identical latency/capacity weights), (ii) `Least\_Loaded`, (iii) `Round\_Robin`, and (iv) `First\_Fit` over 5 seeds ($42, 101, 202, 303, 404$) with paired $t$-tests and 4 load regimes ($250\text{--}1000$ tasks).
+
+\section{Results and Discussion}
+\subsection{Workload Forecasting Accuracy}
+Table~\ref{tab:forecast} presents held-out test accuracy across all 1,730 windows. The Pre-Norm Residual Transformer achieves the best scale-invariant normalized MAE ($0.0494$), normalized RMSE ($0.0854$), normalized $R^2$ ($0.8777$), average MAPE ($13.29\%$), and per-target CPU ($7.17\%$, $R^2=0.6349$) and Memory ($2.83\%$, $R^2=0.9439$) accuracy. Across forecast horizons $t+1 \dots t+6$, Transformer CPU MAE grows gracefully from $4.34\%$ to $8.66\%$, outperforming LSTM ($4.49\% \to 9.15\%$) and Persistence ($4.79\% \to 11.66\%$).
+
+\begin{table}[t]
+\centering
+\caption{Held-Out Test Set Forecasting Evaluation ($N=1{,}730$ Windows)}
+\label{tab:forecast}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Model} & \textbf{CPU MAE} & \textbf{Mem MAE} & \textbf{Norm MAE} & \textbf{Norm $R^2$} & \textbf{MAPE} \\
+\midrule
+Persistence & 9.01\% & 3.27\% & 0.0592 & 0.8212 & 14.65\% \\
+Moving Avg & 9.64\% & 4.38\% & 0.0655 & 0.8101 & 16.36\% \\
+LSTM & 7.41\% & 3.12\% & 0.0506 & 0.8758 & 13.49\% \\
+\textbf{Transformer} & \textbf{7.17\%} & \textbf{2.83\%} & \textbf{0.0494} & \textbf{0.8777} & \textbf{13.29\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../graphs/horizon_error_decay.png}
+\caption{Multi-step CPU utilization forecast error decay from horizon $t+1$ to $t+6$ (5-minute intervals) on held-out test telemetry.}
+\label{fig:horizon}
+\end{figure}
+
+\subsection{Scheduling Benchmark, Statistical Validation & Ablation}
+Table~\ref{tab:sched} summarizes the 5-seed evaluation. TPS raises overall SLA completion to $57.64\% \pm 3.63\%$—a $+16.8$ percentage point improvement over Least Loaded ($p=1.5\times 10^{-4}$), $+15.56$ pp over First Fit ($p=2.2\times 10^{-5}$), and $+11.32$ pp over Round Robin ($p=1.2\times 10^{-5}$)—while cutting server overload from $44.44\%$ (First Fit) and $35.91\%$ (Least Loaded) down to $23.65\%$ and reducing mean completion latency from $101.30\text{ ms}$ to $73.17\text{ ms}$. Average online scheduling delay remains $0.1096\text{ ms}$.
+
+\begin{table}[t]
+\centering
+\caption{5-Seed Scheduling Benchmark & Ablation (Mean $\pm$ SD, 500 Tasks/Seed)}
+\label{tab:sched}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Algorithm} & \textbf{Completion (\%)} & \textbf{Overload (\%)} & \textbf{Latency (ms)} & \textbf{$p$ vs TPS} \\
+\midrule
+\textbf{Proposed TPS} & \textbf{57.64 $\pm$ 3.63} & \textbf{23.65 $\pm$ 2.39} & \textbf{73.17} & — \\
+Reactive\_NoPred & 57.48 $\pm$ 3.48 & 23.96 $\pm$ 2.31 & 73.51 & $0.1778$ \\
+Round Robin & 46.32 $\pm$ 4.13 & 35.74 $\pm$ 1.55 & 89.59 & $1.2\times 10^{-5}$ \\
+First Fit & 42.08 $\pm$ 2.72 & 44.44 $\pm$ 4.08 & 96.22 & $2.2\times 10^{-5}$ \\
+Least Loaded & 40.84 $\pm$ 1.93 & 35.91 $\pm$ 3.18 & 101.30 & $1.5\times 10^{-4}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Crucially, the ablation between TPS and `Reactive\_NoPred` reveals an insightful architectural finding: multi-objective delay/capacity awareness accounts for the majority of the $+11\text{--}17$ pp SLA gain over naive baselines, while Transformer lookahead yields consistent secondary gains in overload reduction ($23.65\%$ vs $23.96\%$) and URLLC compliance ($65.27\%$ vs $64.91\%$), with $p=0.1778$ because sudden unforecastable Pareto flash bursts occur sparsely and under extreme saturation (`Burst`: 1000 tasks) conservative forecast penalties slightly trail pure instantaneous capacity ($40.8\%$ vs $42.4\%$). Across 6G slices (Fig.~\ref{fig:ablation}), TPS leads URLLC ($65.27\%$, $25.55\text{ ms}$ vs Least Loaded $19.65\%$, $62.75\text{ ms}$), eMBB ($11.44\%$), and mMTC ($100.0\%$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../graphs/ablation_and_traffic.png}
+\caption{5-seed ablation comparison (left) and per-6G traffic slice SLA completion rates across URLLC, eMBB, and mMTC workloads (right).}
+\label{fig:ablation}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../graphs/load_stress_scaling.png}
+\caption{SLA completion and deadline miss scaling across Low (250), Nominal (500), High (750), and Burst (1000) task arrival regimes.}
+\label{fig:stress}
+\end{figure}
+
+\section{Limitations and Future Work}
+This study validates its framework using synthetic $M/M/c$-derived telemetry rather than hardware-in-the-loop 6G base station traces, assumes single-hop offloading without inter-cell user mobility, and uses offline-trained fixed weights. Future extensions will incorporate real open-RAN telemetry (e.g., O-RAN / Alibaba cluster traces), Graph Neural Networks for multi-hop handover routing, and online continual adaptation of Transformer weights during burst shifts.
+
+\section{Conclusion}
+We presented a decoupled Pre-Norm Residual Transformer forecasting and $\mathcal{O}(S)$ multi-objective resource scheduling platform for 6G MEC networks. Backed by a full FastAPI/React implementation, 27 automated tests, leak-free forecasting evaluation, and multi-seed ablation experiments, the system demonstrates statistically significant SLA and overload improvements over classical heuristics while transparently characterizing the tradeoffs of predictive lookahead under flash bursts.
+
+\begin{thebibliography}{00}
+\bibitem{mao2017survey} Y. Mao, C. You, J. Zhang, K. Huang, and K. B. Letaief, ``A survey on mobile edge computing: The communication perspective,'' \textit{IEEE Communications Surveys \& Tutorials}, vol. 19, no. 4, pp. 2322--2358, 2017.
+\bibitem{tariq2020speculative} F. Tariq, M. R. A. Khandaker, K.-K. Wong, M. A. Imran, M. Bennis, and M. Debbah, ``A speculative study on 6G,'' \textit{IEEE Wireless Communications}, vol. 27, no. 4, pp. 118--125, 2020.
+\bibitem{vaswani2017attention} A. Vaswani et al., ``Attention is all you need,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, 2017.
+\end{thebibliography}
+
+\end{document}

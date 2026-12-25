@@ -1,0 +1,961 @@
+{
+    "multi_seed_ablation": {
+        "Transformer_Predictive_Scheduler": {
+            "label": "Proposed TPS",
+            "seeds": [
+                42,
+                101,
+                202,
+                303,
+                404
+            ],
+            "metrics": {
+                "completed_rate_pct": {
+                    "mean": 57.64,
+                    "std": 3.626,
+                    "values": [
+                        53.2,
+                        59.4,
+                        62.2,
+                        54.8,
+                        58.6
+                    ]
+                },
+                "deadline_miss_rate_pct": {
+                    "mean": 34.824,
+                    "std": 3.3331,
+                    "values": [
+                        38.71,
+                        34.58,
+                        30.11,
+                        37.16,
+                        33.56
+                    ]
+                },
+                "rejection_rate_pct": {
+                    "mean": 11.6,
+                    "std": 1.5937,
+                    "values": [
+                        13.2,
+                        9.2,
+                        11.0,
+                        12.8,
+                        11.8
+                    ]
+                },
+                "avg_completion_time_ms": {
+                    "mean": 73.174,
+                    "std": 5.2595,
+                    "values": [
+                        76.79,
+                        67.34,
+                        67.88,
+                        75.02,
+                        78.84
+                    ]
+                },
+                "avg_scheduling_delay_ms": {
+                    "mean": 0.1096,
+                    "std": 0.0253,
+                    "values": [
+                        0.1506,
+                        0.1006,
+                        0.0828,
+                        0.1013,
+                        0.1126
+                    ]
+                },
+                "server_overload_rate_pct": {
+                    "mean": 23.648,
+                    "std": 2.3889,
+                    "values": [
+                        27.42,
+                        21.81,
+                        22.7,
+                        24.54,
+                        21.77
+                    ]
+                },
+                "load_balancing_efficiency_pct": {
+                    "mean": 74.998,
+                    "std": 4.0843,
+                    "values": [
+                        80.35,
+                        73.98,
+                        76.41,
+                        69.08,
+                        75.17
+                    ]
+                },
+                "throughput_tasks_per_sec": {
+                    "mean": 57.588,
+                    "std": 3.8297,
+                    "values": [
+                        52.05,
+                        60.15,
+                        61.85,
+                        55.84,
+                        58.05
+                    ]
+                },
+                "avg_cpu_utilization_pct": {
+                    "mean": 72.088,
+                    "std": 1.3095,
+                    "values": [
+                        72.34,
+                        70.53,
+                        70.97,
+                        73.6,
+                        73.0
+                    ]
+                },
+                "avg_memory_utilization_pct": {
+                    "mean": 68.202,
+                    "std": 0.9887,
+                    "values": [
+                        68.66,
+                        66.64,
+                        67.96,
+                        69.26,
+                        68.49
+                    ]
+                },
+                "avg_bandwidth_utilization_pct": {
+                    "mean": 75.342,
+                    "std": 1.4683,
+                    "values": [
+                        76.24,
+                        73.47,
+                        74.14,
+                        76.93,
+                        75.93
+                    ]
+                }
+            }
+        },
+        "Reactive_NoPred": {
+            "label": "TPS w/o Forecast (Ablation)",
+            "seeds": [
+                42,
+                101,
+                202,
+                303,
+                404
+            ],
+            "metrics": {
+                "completed_rate_pct": {
+                    "mean": 57.48,
+                    "std": 3.4774,
+                    "values": [
+                        53.2,
+                        59.4,
+                        61.8,
+                        54.8,
+                        58.2
+                    ]
+                },
+                "deadline_miss_rate_pct": {
+                    "mean": 35.004,
+                    "std": 3.1345,
+                    "values": [
+                        38.71,
+                        34.58,
+                        30.56,
+                        37.16,
+                        34.01
+                    ]
+                },
+                "rejection_rate_pct": {
+                    "mean": 11.6,
+                    "std": 1.5937,
+                    "values": [
+                        13.2,
+                        9.2,
+                        11.0,
+                        12.8,
+                        11.8
+                    ]
+                },
+                "avg_completion_time_ms": {
+                    "mean": 73.514,
+                    "std": 4.8775,
+                    "values": [
+                        76.81,
+                        66.9,
+                        70.11,
+                        75.09,
+                        78.66
+                    ]
+                },
+                "avg_scheduling_delay_ms": {
+                    "mean": 0.095,
+                    "std": 0.0044,
+                    "values": [
+                        0.0958,
+                        0.0899,
+                        0.0983,
+                        0.0909,
+                        0.0999
+                    ]
+                },
+                "server_overload_rate_pct": {
+                    "mean": 23.964,
+                    "std": 2.3052,
+                    "values": [
+                        27.19,
+                        21.37,
+                        24.04,
+                        25.0,
+                        22.22
+                    ]
+                },
+                "load_balancing_efficiency_pct": {
+                    "mean": 75.01,
+                    "std": 4.7363,
+                    "values": [
+                        82.33,
+                        73.94,
+                        74.12,
+                        69.18,
+                        75.48
+                    ]
+                },
+                "throughput_tasks_per_sec": {
+                    "mean": 57.428,
+                    "std": 3.7108,
+                    "values": [
+                        52.05,
+                        60.15,
+                        61.45,
+                        55.84,
+                        57.65
+                    ]
+                },
+                "avg_cpu_utilization_pct": {
+                    "mean": 72.294,
+                    "std": 1.1869,
+                    "values": [
+                        72.37,
+                        70.42,
+                        72.15,
+                        73.59,
+                        72.94
+                    ]
+                },
+                "avg_memory_utilization_pct": {
+                    "mean": 68.32,
+                    "std": 1.0278,
+                    "values": [
+                        68.67,
+                        66.57,
+                        68.71,
+                        69.26,
+                        68.39
+                    ]
+                },
+                "avg_bandwidth_utilization_pct": {
+                    "mean": 75.526,
+                    "std": 1.3439,
+                    "values": [
+                        76.28,
+                        73.38,
+                        75.27,
+                        76.91,
+                        75.79
+                    ]
+                }
+            },
+            "paired_ttest_p_vs_tps": {
+                "completed_rate_pct": 0.177808,
+                "deadline_miss_rate_pct": 0.177808,
+                "server_overload_rate_pct": 0.369536,
+                "avg_completion_time_ms": 0.518612
+            }
+        },
+        "Least_Loaded": {
+            "label": "Least Loaded",
+            "seeds": [
+                42,
+                101,
+                202,
+                303,
+                404
+            ],
+            "metrics": {
+                "completed_rate_pct": {
+                    "mean": 40.84,
+                    "std": 1.9256,
+                    "values": [
+                        37.8,
+                        40.2,
+                        42.4,
+                        41.4,
+                        42.4
+                    ]
+                },
+                "deadline_miss_rate_pct": {
+                    "mean": 53.548,
+                    "std": 1.9688,
+                    "values": [
+                        55.74,
+                        55.43,
+                        52.25,
+                        53.06,
+                        51.26
+                    ]
+                },
+                "rejection_rate_pct": {
+                    "mean": 12.08,
+                    "std": 1.8199,
+                    "values": [
+                        14.6,
+                        9.8,
+                        11.2,
+                        11.8,
+                        13.0
+                    ]
+                },
+                "avg_completion_time_ms": {
+                    "mean": 101.302,
+                    "std": 5.6883,
+                    "values": [
+                        111.05,
+                        96.95,
+                        100.61,
+                        100.35,
+                        97.55
+                    ]
+                },
+                "avg_scheduling_delay_ms": {
+                    "mean": 0.1022,
+                    "std": 0.005,
+                    "values": [
+                        0.096,
+                        0.1081,
+                        0.1045,
+                        0.098,
+                        0.1046
+                    ]
+                },
+                "server_overload_rate_pct": {
+                    "mean": 35.912,
+                    "std": 3.176,
+                    "values": [
+                        34.43,
+                        40.8,
+                        32.66,
+                        37.19,
+                        34.48
+                    ]
+                },
+                "load_balancing_efficiency_pct": {
+                    "mean": 76.644,
+                    "std": 3.9557,
+                    "values": [
+                        80.56,
+                        81.15,
+                        75.09,
+                        72.52,
+                        73.9
+                    ]
+                },
+                "throughput_tasks_per_sec": {
+                    "mean": 40.808,
+                    "std": 2.2261,
+                    "values": [
+                        36.98,
+                        40.71,
+                        42.16,
+                        42.19,
+                        42.0
+                    ]
+                },
+                "avg_cpu_utilization_pct": {
+                    "mean": 79.444,
+                    "std": 0.8189,
+                    "values": [
+                        80.17,
+                        79.51,
+                        79.21,
+                        80.15,
+                        78.18
+                    ]
+                },
+                "avg_memory_utilization_pct": {
+                    "mean": 72.2,
+                    "std": 0.6098,
+                    "values": [
+                        72.63,
+                        71.53,
+                        72.57,
+                        72.73,
+                        71.54
+                    ]
+                },
+                "avg_bandwidth_utilization_pct": {
+                    "mean": 83.754,
+                    "std": 1.0673,
+                    "values": [
+                        84.77,
+                        83.67,
+                        83.63,
+                        84.61,
+                        82.09
+                    ]
+                }
+            },
+            "paired_ttest_p_vs_tps": {
+                "completed_rate_pct": 0.000149,
+                "deadline_miss_rate_pct": 9.4e-05,
+                "server_overload_rate_pct": 0.003462,
+                "avg_completion_time_ms": 0.000557
+            }
+        },
+        "Round_Robin": {
+            "label": "Round Robin",
+            "seeds": [
+                42,
+                101,
+                202,
+                303,
+                404
+            ],
+            "metrics": {
+                "completed_rate_pct": {
+                    "mean": 46.32,
+                    "std": 4.1342,
+                    "values": [
+                        40.6,
+                        48.8,
+                        50.4,
+                        43.4,
+                        48.4
+                    ]
+                },
+                "deadline_miss_rate_pct": {
+                    "mean": 47.494,
+                    "std": 4.5092,
+                    "values": [
+                        53.76,
+                        45.29,
+                        43.24,
+                        50.68,
+                        44.5
+                    ]
+                },
+                "rejection_rate_pct": {
+                    "mean": 11.8,
+                    "std": 0.8,
+                    "values": [
+                        12.2,
+                        10.8,
+                        11.2,
+                        12.0,
+                        12.8
+                    ]
+                },
+                "avg_completion_time_ms": {
+                    "mean": 89.588,
+                    "std": 5.9142,
+                    "values": [
+                        94.48,
+                        83.03,
+                        84.23,
+                        89.97,
+                        96.23
+                    ]
+                },
+                "avg_scheduling_delay_ms": {
+                    "mean": 0.0914,
+                    "std": 0.0072,
+                    "values": [
+                        0.0835,
+                        0.0898,
+                        0.0861,
+                        0.0982,
+                        0.0995
+                    ]
+                },
+                "server_overload_rate_pct": {
+                    "mean": 35.74,
+                    "std": 1.5531,
+                    "values": [
+                        34.17,
+                        35.2,
+                        34.91,
+                        38.18,
+                        36.24
+                    ]
+                },
+                "load_balancing_efficiency_pct": {
+                    "mean": 92.472,
+                    "std": 7.6334,
+                    "values": [
+                        98.48,
+                        79.2,
+                        96.35,
+                        93.99,
+                        94.34
+                    ]
+                },
+                "throughput_tasks_per_sec": {
+                    "mean": 46.286,
+                    "std": 4.3206,
+                    "values": [
+                        39.72,
+                        49.42,
+                        50.12,
+                        44.22,
+                        47.95
+                    ]
+                },
+                "avg_cpu_utilization_pct": {
+                    "mean": 75.1,
+                    "std": 1.6863,
+                    "values": [
+                        76.68,
+                        72.43,
+                        74.79,
+                        76.38,
+                        75.22
+                    ]
+                },
+                "avg_memory_utilization_pct": {
+                    "mean": 72.336,
+                    "std": 3.6172,
+                    "values": [
+                        70.99,
+                        78.71,
+                        70.18,
+                        71.65,
+                        70.15
+                    ]
+                },
+                "avg_bandwidth_utilization_pct": {
+                    "mean": 81.62,
+                    "std": 2.6397,
+                    "values": [
+                        81.66,
+                        85.66,
+                        78.48,
+                        81.94,
+                        80.36
+                    ]
+                }
+            },
+            "paired_ttest_p_vs_tps": {
+                "completed_rate_pct": 1.2e-05,
+                "deadline_miss_rate_pct": 0.000102,
+                "server_overload_rate_pct": 0.000945,
+                "avg_completion_time_ms": 6e-06
+            }
+        },
+        "First_Fit": {
+            "label": "First Fit",
+            "seeds": [
+                42,
+                101,
+                202,
+                303,
+                404
+            ],
+            "metrics": {
+                "completed_rate_pct": {
+                    "mean": 42.08,
+                    "std": 2.7225,
+                    "values": [
+                        38.4,
+                        42.0,
+                        46.0,
+                        41.4,
+                        42.6
+                    ]
+                },
+                "deadline_miss_rate_pct": {
+                    "mean": 52.02,
+                    "std": 2.8624,
+                    "values": [
+                        55.76,
+                        52.38,
+                        47.85,
+                        52.85,
+                        51.26
+                    ]
+                },
+                "rejection_rate_pct": {
+                    "mean": 12.32,
+                    "std": 0.5933,
+                    "values": [
+                        13.2,
+                        11.8,
+                        11.8,
+                        12.2,
+                        12.6
+                    ]
+                },
+                "avg_completion_time_ms": {
+                    "mean": 96.22,
+                    "std": 8.8501,
+                    "values": [
+                        107.52,
+                        88.01,
+                        86.5,
+                        98.6,
+                        100.47
+                    ]
+                },
+                "avg_scheduling_delay_ms": {
+                    "mean": 0.0973,
+                    "std": 0.0143,
+                    "values": [
+                        0.0849,
+                        0.1012,
+                        0.092,
+                        0.1204,
+                        0.0879
+                    ]
+                },
+                "server_overload_rate_pct": {
+                    "mean": 44.442,
+                    "std": 4.0766,
+                    "values": [
+                        46.77,
+                        43.54,
+                        39.68,
+                        50.11,
+                        42.11
+                    ]
+                },
+                "load_balancing_efficiency_pct": {
+                    "mean": 54.666,
+                    "std": 6.6096,
+                    "values": [
+                        62.38,
+                        48.29,
+                        54.75,
+                        60.02,
+                        47.89
+                    ]
+                },
+                "throughput_tasks_per_sec": {
+                    "mean": 42.046,
+                    "std": 2.9137,
+                    "values": [
+                        37.57,
+                        42.53,
+                        45.74,
+                        42.19,
+                        42.2
+                    ]
+                },
+                "avg_cpu_utilization_pct": {
+                    "mean": 74.464,
+                    "std": 0.7302,
+                    "values": [
+                        75.66,
+                        74.01,
+                        73.76,
+                        74.45,
+                        74.44
+                    ]
+                },
+                "avg_memory_utilization_pct": {
+                    "mean": 69.52,
+                    "std": 0.8368,
+                    "values": [
+                        70.56,
+                        68.55,
+                        69.38,
+                        70.17,
+                        68.94
+                    ]
+                },
+                "avg_bandwidth_utilization_pct": {
+                    "mean": 78.706,
+                    "std": 1.1069,
+                    "values": [
+                        80.17,
+                        77.71,
+                        77.69,
+                        79.52,
+                        78.44
+                    ]
+                }
+            },
+            "paired_ttest_p_vs_tps": {
+                "completed_rate_pct": 2.2e-05,
+                "deadline_miss_rate_pct": 2e-06,
+                "server_overload_rate_pct": 0.000128,
+                "avg_completion_time_ms": 0.000378
+            }
+        }
+    },
+    "traffic_class_breakdown": {
+        "Transformer_Predictive_Scheduler": {
+            "URLLC": {
+                "completed_rate_mean": 65.27,
+                "completed_rate_std": 6.22,
+                "deadline_miss_mean": 34.73,
+                "avg_latency_ms_mean": 25.55
+            },
+            "eMBB": {
+                "completed_rate_mean": 11.44,
+                "completed_rate_std": 3.3,
+                "deadline_miss_mean": 82.75,
+                "avg_latency_ms_mean": 218.74
+            },
+            "mMTC": {
+                "completed_rate_mean": 100.0,
+                "completed_rate_std": 0.0,
+                "deadline_miss_mean": 0.0,
+                "avg_latency_ms_mean": 20.17
+            }
+        },
+        "Reactive_NoPred": {
+            "URLLC": {
+                "completed_rate_mean": 64.91,
+                "completed_rate_std": 5.77,
+                "deadline_miss_mean": 35.09,
+                "avg_latency_ms_mean": 25.53
+            },
+            "eMBB": {
+                "completed_rate_mean": 11.32,
+                "completed_rate_std": 3.48,
+                "deadline_miss_mean": 82.93,
+                "avg_latency_ms_mean": 219.47
+            },
+            "mMTC": {
+                "completed_rate_mean": 100.0,
+                "completed_rate_std": 0.0,
+                "deadline_miss_mean": 0.0,
+                "avg_latency_ms_mean": 20.65
+            }
+        },
+        "Least_Loaded": {
+            "URLLC": {
+                "completed_rate_mean": 19.65,
+                "completed_rate_std": 2.64,
+                "deadline_miss_mean": 80.16,
+                "avg_latency_ms_mean": 62.75
+            },
+            "eMBB": {
+                "completed_rate_mean": 9.49,
+                "completed_rate_std": 1.5,
+                "deadline_miss_mean": 85.59,
+                "avg_latency_ms_mean": 240.07
+            },
+            "mMTC": {
+                "completed_rate_mean": 98.69,
+                "completed_rate_std": 1.09,
+                "deadline_miss_mean": 1.18,
+                "avg_latency_ms_mean": 43.34
+            }
+        },
+        "Round_Robin": {
+            "URLLC": {
+                "completed_rate_mean": 38.02,
+                "completed_rate_std": 8.2,
+                "deadline_miss_mean": 61.87,
+                "avg_latency_ms_mean": 45.25
+            },
+            "eMBB": {
+                "completed_rate_mean": 8.24,
+                "completed_rate_std": 2.65,
+                "deadline_miss_mean": 87.53,
+                "avg_latency_ms_mean": 236.34
+            },
+            "mMTC": {
+                "completed_rate_mean": 97.2,
+                "completed_rate_std": 1.21,
+                "deadline_miss_mean": 2.68,
+                "avg_latency_ms_mean": 32.49
+            }
+        },
+        "First_Fit": {
+            "URLLC": {
+                "completed_rate_mean": 24.7,
+                "completed_rate_std": 3.63,
+                "deadline_miss_mean": 75.17,
+                "avg_latency_ms_mean": 54.98
+            },
+            "eMBB": {
+                "completed_rate_mean": 8.59,
+                "completed_rate_std": 2.33,
+                "deadline_miss_mean": 86.67,
+                "avg_latency_ms_mean": 241.91
+            },
+            "mMTC": {
+                "completed_rate_mean": 98.06,
+                "completed_rate_std": 1.09,
+                "deadline_miss_mean": 1.94,
+                "avg_latency_ms_mean": 38.31
+            }
+        }
+    },
+    "load_stress_scaling": {
+        "Low": {
+            "num_tasks": 250,
+            "interval_ms": 20.0,
+            "algorithms": {
+                "Transformer_Predictive_Scheduler": {
+                    "completed_rate_pct": 64.4,
+                    "deadline_miss_rate_pct": 33.74,
+                    "server_overload_rate_pct": 9.47,
+                    "avg_completion_time_ms": 74.68,
+                    "rejection_rate_pct": 2.8
+                },
+                "Reactive_NoPred": {
+                    "completed_rate_pct": 64.4,
+                    "deadline_miss_rate_pct": 33.74,
+                    "server_overload_rate_pct": 9.47,
+                    "avg_completion_time_ms": 74.59,
+                    "rejection_rate_pct": 2.8
+                },
+                "Least_Loaded": {
+                    "completed_rate_pct": 37.6,
+                    "deadline_miss_rate_pct": 61.16,
+                    "server_overload_rate_pct": 21.49,
+                    "avg_completion_time_ms": 103.65,
+                    "rejection_rate_pct": 3.2
+                },
+                "Round_Robin": {
+                    "completed_rate_pct": 51.2,
+                    "deadline_miss_rate_pct": 46.67,
+                    "server_overload_rate_pct": 19.58,
+                    "avg_completion_time_ms": 87.12,
+                    "rejection_rate_pct": 4.0
+                },
+                "First_Fit": {
+                    "completed_rate_pct": 42.0,
+                    "deadline_miss_rate_pct": 56.07,
+                    "server_overload_rate_pct": 30.54,
+                    "avg_completion_time_ms": 95.72,
+                    "rejection_rate_pct": 4.4
+                }
+            }
+        },
+        "Nominal": {
+            "num_tasks": 500,
+            "interval_ms": 10.0,
+            "algorithms": {
+                "Transformer_Predictive_Scheduler": {
+                    "completed_rate_pct": 53.2,
+                    "deadline_miss_rate_pct": 38.71,
+                    "server_overload_rate_pct": 27.65,
+                    "avg_completion_time_ms": 76.62,
+                    "rejection_rate_pct": 13.2
+                },
+                "Reactive_NoPred": {
+                    "completed_rate_pct": 53.2,
+                    "deadline_miss_rate_pct": 38.71,
+                    "server_overload_rate_pct": 27.19,
+                    "avg_completion_time_ms": 76.8,
+                    "rejection_rate_pct": 13.2
+                },
+                "Least_Loaded": {
+                    "completed_rate_pct": 37.8,
+                    "deadline_miss_rate_pct": 55.74,
+                    "server_overload_rate_pct": 34.43,
+                    "avg_completion_time_ms": 111.05,
+                    "rejection_rate_pct": 14.6
+                },
+                "Round_Robin": {
+                    "completed_rate_pct": 40.6,
+                    "deadline_miss_rate_pct": 53.76,
+                    "server_overload_rate_pct": 34.17,
+                    "avg_completion_time_ms": 94.5,
+                    "rejection_rate_pct": 12.2
+                },
+                "First_Fit": {
+                    "completed_rate_pct": 38.4,
+                    "deadline_miss_rate_pct": 55.76,
+                    "server_overload_rate_pct": 46.77,
+                    "avg_completion_time_ms": 107.53,
+                    "rejection_rate_pct": 13.2
+                }
+            }
+        },
+        "High": {
+            "num_tasks": 750,
+            "interval_ms": 6.0,
+            "algorithms": {
+                "Transformer_Predictive_Scheduler": {
+                    "completed_rate_pct": 46.0,
+                    "deadline_miss_rate_pct": 41.03,
+                    "server_overload_rate_pct": 43.08,
+                    "avg_completion_time_ms": 78.92,
+                    "rejection_rate_pct": 22.0
+                },
+                "Reactive_NoPred": {
+                    "completed_rate_pct": 45.87,
+                    "deadline_miss_rate_pct": 41.1,
+                    "server_overload_rate_pct": 41.95,
+                    "avg_completion_time_ms": 77.34,
+                    "rejection_rate_pct": 22.13
+                },
+                "Least_Loaded": {
+                    "completed_rate_pct": 33.33,
+                    "deadline_miss_rate_pct": 56.75,
+                    "server_overload_rate_pct": 52.08,
+                    "avg_completion_time_ms": 105.21,
+                    "rejection_rate_pct": 22.93
+                },
+                "Round_Robin": {
+                    "completed_rate_pct": 37.33,
+                    "deadline_miss_rate_pct": 51.72,
+                    "server_overload_rate_pct": 47.07,
+                    "avg_completion_time_ms": 91.53,
+                    "rejection_rate_pct": 22.67
+                },
+                "First_Fit": {
+                    "completed_rate_pct": 35.2,
+                    "deadline_miss_rate_pct": 54.09,
+                    "server_overload_rate_pct": 65.04,
+                    "avg_completion_time_ms": 96.11,
+                    "rejection_rate_pct": 23.33
+                }
+            }
+        },
+        "Burst": {
+            "num_tasks": 1000,
+            "interval_ms": 4.0,
+            "algorithms": {
+                "Transformer_Predictive_Scheduler": {
+                    "completed_rate_pct": 40.8,
+                    "deadline_miss_rate_pct": 43.72,
+                    "server_overload_rate_pct": 48.83,
+                    "avg_completion_time_ms": 72.81,
+                    "rejection_rate_pct": 27.5
+                },
+                "Reactive_NoPred": {
+                    "completed_rate_pct": 42.4,
+                    "deadline_miss_rate_pct": 42.39,
+                    "server_overload_rate_pct": 40.76,
+                    "avg_completion_time_ms": 68.6,
+                    "rejection_rate_pct": 26.4
+                },
+                "Least_Loaded": {
+                    "completed_rate_pct": 34.1,
+                    "deadline_miss_rate_pct": 52.11,
+                    "server_overload_rate_pct": 59.41,
+                    "avg_completion_time_ms": 95.44,
+                    "rejection_rate_pct": 28.8
+                },
+                "Round_Robin": {
+                    "completed_rate_pct": 35.0,
+                    "deadline_miss_rate_pct": 50.14,
+                    "server_overload_rate_pct": 55.41,
+                    "avg_completion_time_ms": 92.94,
+                    "rejection_rate_pct": 29.8
+                },
+                "First_Fit": {
+                    "completed_rate_pct": 32.6,
+                    "deadline_miss_rate_pct": 54.41,
+                    "server_overload_rate_pct": 76.22,
+                    "avg_completion_time_ms": 95.1,
+                    "rejection_rate_pct": 28.5
+                }
+            }
+        }
+    }
+}

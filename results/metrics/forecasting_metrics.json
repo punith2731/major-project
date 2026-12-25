@@ -1,0 +1,182 @@
+{
+    "Transformer": {
+        "targets": {
+            "CPU_Utilization": {
+                "MAE": 7.1744,
+                "RMSE": 11.9741,
+                "MAPE": 15.08,
+                "R2": 0.6349
+            },
+            "Memory_Utilization": {
+                "MAE": 2.8278,
+                "RMSE": 3.8994,
+                "MAPE": 6.6,
+                "R2": 0.9439
+            },
+            "Network_Bandwidth_Usage": {
+                "MAE": 169.1825,
+                "RMSE": 256.2503,
+                "MAPE": 18.19,
+                "R2": 0.9477
+            }
+        },
+        "overall": {
+            "MAE": 59.7283,
+            "RMSE": 90.7079,
+            "MAPE": 13.29,
+            "R2": 0.8422
+        },
+        "normalized": {
+            "MAE": 0.04936,
+            "RMSE": 0.08536,
+            "R2": 0.8777
+        },
+        "horizon_cpu_mae": {
+            "t+1": 4.3383,
+            "t+2": 6.2,
+            "t+3": 7.5672,
+            "t+4": 7.9397,
+            "t+5": 8.3424,
+            "t+6": 8.659
+        },
+        "complexity": {
+            "trainable_params": 88933,
+            "batch_infer_ms_per_sample": 0.10591
+        }
+    },
+    "LSTM": {
+        "targets": {
+            "CPU_Utilization": {
+                "MAE": 7.4055,
+                "RMSE": 12.031,
+                "MAPE": 16.28,
+                "R2": 0.6314
+            },
+            "Memory_Utilization": {
+                "MAE": 3.1232,
+                "RMSE": 4.1872,
+                "MAPE": 7.22,
+                "R2": 0.9353
+            },
+            "Network_Bandwidth_Usage": {
+                "MAE": 157.14,
+                "RMSE": 248.077,
+                "MAPE": 16.98,
+                "R2": 0.9509
+            }
+        },
+        "overall": {
+            "MAE": 55.8896,
+            "RMSE": 88.0984,
+            "MAPE": 13.49,
+            "R2": 0.8392
+        },
+        "normalized": {
+            "MAE": 0.05057,
+            "RMSE": 0.08602,
+            "R2": 0.8758
+        },
+        "horizon_cpu_mae": {
+            "t+1": 4.4857,
+            "t+2": 6.2471,
+            "t+3": 7.3829,
+            "t+4": 8.3565,
+            "t+5": 8.8076,
+            "t+6": 9.1533
+        },
+        "complexity": {
+            "trainable_params": 58322,
+            "batch_infer_ms_per_sample": 0.05483
+        }
+    },
+    "Moving_Average": {
+        "targets": {
+            "CPU_Utilization": {
+                "MAE": 9.6408,
+                "RMSE": 14.7624,
+                "MAPE": 21.08,
+                "R2": 0.4451
+            },
+            "Memory_Utilization": {
+                "MAE": 4.3799,
+                "RMSE": 5.8272,
+                "MAPE": 10.0,
+                "R2": 0.8747
+            },
+            "Network_Bandwidth_Usage": {
+                "MAE": 181.8134,
+                "RMSE": 278.8236,
+                "MAPE": 18.0,
+                "R2": 0.938
+            }
+        },
+        "overall": {
+            "MAE": 65.278,
+            "RMSE": 99.8044,
+            "MAPE": 16.36,
+            "R2": 0.7526
+        },
+        "normalized": {
+            "MAE": 0.06555,
+            "RMSE": 0.10636,
+            "R2": 0.8101
+        },
+        "horizon_cpu_mae": {
+            "t+1": 7.3702,
+            "t+2": 8.5775,
+            "t+3": 9.516,
+            "t+4": 10.2451,
+            "t+5": 10.8542,
+            "t+6": 11.2821
+        },
+        "complexity": {
+            "trainable_params": 0,
+            "batch_infer_ms_per_sample": 0.001
+        }
+    },
+    "Persistence": {
+        "targets": {
+            "CPU_Utilization": {
+                "MAE": 9.0136,
+                "RMSE": 14.7033,
+                "MAPE": 18.53,
+                "R2": 0.4495
+            },
+            "Memory_Utilization": {
+                "MAE": 3.2742,
+                "RMSE": 4.5516,
+                "MAPE": 7.47,
+                "R2": 0.9236
+            },
+            "Network_Bandwidth_Usage": {
+                "MAE": 188.6047,
+                "RMSE": 289.4108,
+                "MAPE": 17.93,
+                "R2": 0.9332
+            }
+        },
+        "overall": {
+            "MAE": 66.9642,
+            "RMSE": 102.8885,
+            "MAPE": 14.65,
+            "R2": 0.7688
+        },
+        "normalized": {
+            "MAE": 0.05917,
+            "RMSE": 0.10318,
+            "R2": 0.8212
+        },
+        "horizon_cpu_mae": {
+            "t+1": 4.7859,
+            "t+2": 7.367,
+            "t+3": 9.0986,
+            "t+4": 10.1672,
+            "t+5": 11.0035,
+            "t+6": 11.6593
+        },
+        "complexity": {
+            "trainable_params": 0,
+            "batch_infer_ms_per_sample": 0.001
+        }
+    }
+}

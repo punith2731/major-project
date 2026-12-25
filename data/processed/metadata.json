@@ -1,0 +1,32 @@
+{
+    "seq_len": 24,
+    "pred_len": 6,
+    "feature_cols": [
+        "CPU_Utilization",
+        "Memory_Utilization",
+        "Network_Bandwidth_Usage",
+        "Incoming_Task_Count",
+        "Average_Task_Processing_Time",
+        "Queue_Length",
+        "Network_Latency",
+        "hour_sin",
+        "hour_cos",
+        "day_sin",
+        "day_cos"
+    ],
+    "target_cols": [
+        "CPU_Utilization",
+        "Memory_Utilization",
+        "Network_Bandwidth_Usage"
+    ],
+    "target_min": [
+        5.0,
+        8.0,
+        25.0
+    ],
+    "target_max": [
+        98.0,
+        88.09,
+        4773.42
+    ]
+}
